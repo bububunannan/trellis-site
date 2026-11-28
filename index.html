@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EZ Trellis — local-first design canvas</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#26262a;--text:#f5f5f6;--dim:#a1a1a8;--dim2:#6f6f78;--accent:#e8253f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.mark{width:40px;height:40px;border-radius:10px;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;color:var(--accent)}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+h2{font-size:16px;font-weight:600;margin:34px 0 10px}
+p,li{color:var(--dim)}
+.lead{color:var(--dim);margin:0 0 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+code{background:#1b1b1e;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim2);font-size:13px}
+ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
+th{color:var(--text);font-weight:600}
+</style></head>
+<body><div class="wrap">
+<header><div class="mark">T</div><div><strong>EZ Trellis</strong><div style="color:#6f6f78;font-size:13px">Local-first design canvas</div></div></header>
+
+<h1>A design canvas that runs on your own machine</h1>
+<p class="lead">Trellis is a personal desktop-class web app for collecting visual references and turning them into design work.
+It has no hosted backend: your projects, images and model keys stay on your computer.</p>
+
+<div class="card">
+<strong>Pinterest integration</strong>
+<p>Trellis lets you browse <em>your own</em> Pinterest boards and pins inside the app, and save a pin you pick into your local
+reference library. Read-only by default; writing back to Pinterest only happens when you click “save to board”.</p>
+</div>
+
+<h2>What Trellis does</h2>
+<ul>
+<li>Infinite canvas with images, text and shapes, saved to a local SQLite file</li>
+<li>Local asset library with content-addressed storage and de-duplication</li>
+<li>Agent panel powered by a model endpoint <em>you</em> configure (local or your own API key)</li>
+<li>Browser clipper: right-click an image → save it to your own library</li>
+</ul>
+
+<h2>Pinterest data we touch</h2>
+<table>
+<tr><th>Scope</th><th>Why</th></tr>
+<tr><td><code>user_accounts:read</code></td><td>Show which Pinterest account is connected</td></tr>
+<tr><td><code>boards:read</code></td><td>List your boards and the pins on them</td></tr>
+<tr><td><code>pins:read</code></td><td>Read a pin you selected (image, title, link)</td></tr>
+<tr><td><code>pins:write</code> / <code>boards:write</code> (optional)</td><td>Only if you explicitly save an image back to one of your boards</td></tr>
+</table>
+<p>No scraping, no bulk export, no resale, no third-party sharing. One user per install: you.</p>
+
+<h2>Links</h2>
+<ul>
+<li><a href="./privacy.html">Privacy policy</a></li>
+<li>Contact: <a href="mailto:293965655+bububunannan@users.noreply.github.com">293965655+bububunannan@users.noreply.github.com</a></li>
+</ul>
+
+<footer>EZ Trellis · local-first · © <span id="y"></span> EZ</footer>
+</div><script>document.getElementById('y').textContent=new Date().getFullYear()</script></body></html>
